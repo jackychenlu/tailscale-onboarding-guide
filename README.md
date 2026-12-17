@@ -1,56 +1,23 @@
-# 🚀 Tailscale 快速加入指南 (目標 IP: 100.99.228.47)
+# tailscale-onboarding-guide
 
-這份文件將引導你加入特定的 Tailscale 區網。請務必依序完成以下 5 個步驟，**最終檢查標準為設備名稱 `desktop-hkq3m53` 的 IPv4 必須顯示為 `100.99.228.47`**。
+把新裝置加入自己 Tailscale tailnet 的通用入門指南（範例皆為 placeholder，請換成你自己的值）。
 
-> [!CAUTION]
-> **重要前提**：請勿跳過任何網頁引導步驟（問卷與下載），否則會導致設備無法正確與你的帳號關聯。
+> English summary: A generic guide to onboarding a device to your own Tailscale tailnet. All examples are placeholders — never publish real invite links, hostnames, or tailnet IPs.
 
----
+## ⚠️ 先講安全
+- **邀請連結等同鑰匙**：不要把真實邀請連結、auth key、主機名或 tailnet IP 貼到公開 repo／文件／截圖。
+- 本 repo 早期版本曾公開過這類資訊，現已改為通用範例；但**改文件不能止血**，舊邀請必須在 Tailscale Admin Console 撤銷/輪替，並檢查是否有陌生裝置。
+- 建議開啟 device approval，並用 ACL 限制裝置可存取的範圍。
 
-## 🟢 Step 1: 點擊邀請與登入
-點擊下方專屬邀請連結進入（連結有效期為 30 天）：
-👉 [**點我加入 Tailscale 網路**](https://login.tailscale.com/admin/invite/ePRHHyMKKkBL99uY67b921) *(連結更新日期：2026/04/13)*
+## 步驟（通用）
+1. 在 [Tailscale Admin Console](https://login.tailscale.com/admin) 建立邀請或 auth key（一次性、短效期優先），透過私下管道給對方，不要公開張貼。
+2. 新裝置安裝 Tailscale 後登入並接受邀請，裝置名稱用 `<device-name>` 這類可辨識但不洩漏資訊的命名。
+3. 驗證連通：`tailscale status`、`tailscale ping <device-name>`（範例 placeholder）。
+4. 在 Admin Console 確認裝置身分，必要時核准（device approval）並設定 ACL / tags。
+5. 不再使用的邀請/auth key 立即撤銷；定期檢視裝置清單，移除陌生或閒置裝置。
 
-* **操作建議**：請優先使用 **Google** 或 **GitHub** 帳號進行三方快速登入。
+## 常見問題
+- 連不上：確認雙方都已登入同一 tailnet、裝置未被 ACL 擋下、`tailscale netcheck` 查看 NAT 狀態。
+- 名稱解析：使用 MagicDNS 時以 `<device-name>.<your-tailnet>.ts.net` 形式存取（placeholder）。
 
-## 🟢 Step 2: 填寫初始問卷
-登入後，系統會跳出第一頁問卷，請務必隨意填寫（例如選擇 Personal Use）並提交。
-
-> [!TIP]
-> 這是 Tailscale 的必要流程。若不提交問卷，系統將無法將你導向後續的設備管理與下載頁面。
-
-## 🟢 Step 3: 安裝與啟動
-提交問卷後，網頁會導向 **Download Tailscale** 下載頁面。
-
-1. **手動下載**：下載對應你系統（Windows/macOS/Linux）的安裝檔並安裝。
-2. **本機登入**：安裝完成後，開啟電腦上的 Tailscale App，點擊 **Log in**。
-3. **完成關聯**：瀏覽器彈出「Success」視窗後，代表你的本機已成功接入網路。
-
-## 🟢 Step 4: 校對設備與 IP (核心檢查)
-請開啟瀏覽器進入：[**Tailscale Machines 控制台**](https://login.tailscale.com/admin/machines)
-
-1. 在列表中找到 **MACHINE** 名稱為 **`desktop-hkq3m53`** 的設備。
-2. 查看該設備旁邊的 **ADDRESSES** 欄位。
-3. **判定標準**：
-   - 如果是 **`100.99.228.47`** ➡️ ✅ **完成！**
-   - 如果是 **其他地址** ➡️ ❌ **請執行 Step 5 手動修改**。
-
-## 🟢 Step 5: 手動修改 IP 地址
-如果你的 IP 分配不正確，請依照截圖進行校正：
-
-1. 在 `desktop-hkq3m53` 條目最右側點擊 **「...」** (更多選項) 按鈕。
-2. 在選單中點擊 **「Edit machine IPv4...」**。
-3. 在彈出的視窗中，將 **Machine IP** 輸入框內容改為：**`100.99.228.47`**。
-4. 點擊右下角藍色按鈕 **「Update IP」**。
-
----
-
-### ✅ 最終確認
-完成後，請再次確認 **`desktop-hkq3m53`** 的 **ADDRESSES** 顯示為 **`100.99.228.47`**。現在你可以開始使用相關服務了！
-
----
-
-## 🛠️ 故障排除
-* **找不到 Addresses 區塊**：請確認您是在 [Machines 列表頁面](https://login.tailscale.com/admin/machines)。
-* **無法修改 IP**：請確認您是否已成功透過 Share Link 加入該網路，而非在自己的個人網路中。
-* **IP 無法儲存**：請確認你的帳號內沒有其他設備佔用了 `100.99.228.47` 這個地址。
+授權 MIT，見 [LICENSE](LICENSE)；安全注意見 [SECURITY.md](SECURITY.md)。
