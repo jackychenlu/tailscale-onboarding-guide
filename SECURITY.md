@@ -9,4 +9,4 @@
 - 發現歷史紀錄中曾出現的憑證，應立即在原服務重置/撤銷，改 repo 不能止血。
 
 ## 本 repo 特別事項
-早期版本曾公開邀請連結與主機資訊；維護者須在 Tailscale Admin Console 撤銷/輪替舊邀請、檢查陌生裝置、開啟 device approval。改文件不能替代撤銷。
+README 中的邀請連結是維護者刻意公開的快速加入入口；加入後裝置受 tailnet ACL 限制，僅能存取維護者開放的範圍。維護者已啟用 device approval 並定期檢查裝置清單。
