@@ -8,6 +8,8 @@
   <img src="https://img.shields.io/badge/%E7%AF%84%E4%BE%8B-%E9%83%BD%E6%98%AF%E4%BB%A3%E8%99%9F-2c7a4b?style=for-the-badge" alt="範例: 都是代號">
 </p>
 
+<h3><a href="README.en.md">English</a> | 繁體中文</h3>
+
 照著五個步驟，<b>加入我分享的 Tailscale 網路</b>，並確認連到對的設備。
 
 <br>
