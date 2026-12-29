@@ -41,7 +41,7 @@ flowchart LR
 flowchart LR
     subgraph net ["The shared Tailscale network"]
         direction LR
-        you["<b>Your computer</b><br>App installed and signed in"] <-- "encrypted connection" --> machine["<b>&lt;MACHINE_NAME&gt;</b><br>IPv4 is &lt;MACHINE_IP&gt;"]
+        you["<b>Your computer</b><br>App installed and signed in"] <-- "encrypted connection" --> machine["<b>MACHINE_NAME</b><br>IPv4 is MACHINE_IP"]
     end
     other["Anyone who hasn't joined"] -. "can't reach the machines<br>on the network" .-x net
 ```
